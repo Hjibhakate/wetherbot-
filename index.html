@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App with Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Weather Section -->
+        <div class="weather-section">
+            <h2>🌤 Weather Forecast</h2>
+            <input type="text" id="city" placeholder="Enter city name">
+            <button onclick="getWeather()">Get Weather</button>
+            <div id="weather-info"></div>
+        </div>
+    
+
+        <!-- Chatbot Section -->
+        <div class="chatbot">
+            <h3>🤖 Weather Assistant</h3>
+            <div id="chatbox">
+                <p class="bot">Hello! Ask me about the weather.</p>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="Type or use voice..." onkeypress="handleKeyPress(event)">
+                <button onclick="chat()">💬</button>
+                <button onclick="startVoiceRecognition()">🎤</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600&display=swap');
+
+/* General Styles */
+body {
+    font-family: 'Nunito', sans-serif;
+    background: radial-gradient(circle, #1e1e2a, #12121b);
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container */
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    width: 90%;
+    max-width: 1200px;
+    padding: 40px;
+}
+
+/* Glassmorphism Box */
+.weather-section, .chatbot {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    width: 45%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+}
+
+.weather-section:hover, .chatbot:hover {
+    transform: scale(1.02);
+}
+
+/* Titles */
+h2, h3 {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ffea00;
+}
+
+/* Input Fields */
+input {
+    padding: 14px;
+    width: 90%;
+    margin: 15px 0;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    outline: none;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease-in-out;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+input:focus {
+    border: 2px solid #ffea00;
+    box-shadow: 0 0 15px rgba(255, 234, 0, 0.8);
+}
+
+/* Buttons */
+button {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    color: white;
+    padding: 16px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    text-transform: uppercase;
+    box-shadow: 0 5px 15px rgba(255, 75, 43, 0.5);
+}
+
+button:hover {
+    background: linear-gradient(45deg, #ff4b2b, #ff416c);
+    box-shadow: 0 8px 25px rgba(255, 75, 43, 0.7);
+    transform: scale(1.05);
+}
+
+/* Weather Info */
+#weather-info {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: 500;
+    color: #ffea00;
+}
+
+/* Chatbot Section */
+#chatbox {
+    height: 300px;
+    overflow-y: auto;
+    border-radius: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    text-align: left;
+    font-size: 18px;
+}
+
+/* User & Bot Messages */
+p.user {
+    background: linear-gradient(45deg, #007bff, #00c6ff);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 75%;
+    margin-left: auto;
+    margin-right: 0;
+    text-align: right;
+    box-shadow: 0 5px 12px rgba(0, 123, 255, 0.5);
+    animation: slideIn 0.3s ease-in-out;
+}
+
+p.bot {
+    background: linear-gradient(45deg, #28a745, #6bc86e);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 75%;
+    margin-right: auto;
+    margin-left: 0;
+    text-align: left;
+    box-shadow: 0 5px 12px rgba(40, 167, 69, 0.5);
+    animation: slideIn 0.3s ease-in-out;
+}
+
+/* Chat Input */
+.chat-input {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.chat-input input {
+    width: 75%;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+}
+
+.chat-input button {
+    background: linear-gradient(45deg, #ff9a44, #ff3e55);
+    padding: 14px;
+    border-radius: 50%;
+    font-size: 24px;
+    box-shadow: 0 5px 12px rgba(255, 75, 43, 0.5);
+}
+
+.chat-input button:hover {
+    transform: scale(1.1);
+}
+
+/* Animation for Messages */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Desktop Design (Large Screens) */
+@media (min-width: 1024px) {
+    /* Increase gap between weather and chatbot */
+    .container {
+        gap: 40px;
+        padding: 50px;
+    }
+
+    .weather-section, .chatbot {
+        width: 48%;
+    }
+
+    /* Adjust input fields and buttons for large screens */
+    input {
+        width: 85%;
+        padding: 16px;
+        font-size: 18px;
+    }
+
+    button {
+        padding: 18px 32px;
+        font-size: 20px;
+    }
+
+    .chat-input input {
+        width: 75%;
+    }
+
+    .chat-input button {
+        padding: 15px;
+        font-size: 26px;
+    }
+
+    /* Weather Info */
+    #weather-info {
+        font-size: 22px;
+    }
+
+    /* Increased chatbox height for better readability */
+    #chatbox {
+        height: 350px;
+    }
+
+    /* Large Font for chatbot and weather info */
+    #chatbox p {
+        font-size: 20px;
+    }
+
+    #weather-info {
+        font-size: 22px;
+    }
+}
+
+/* Mobile Design (Smaller Screens) */
+@media (max-width: 768px) {
+    /* Stack container items vertically on small screens */
+    .container {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    /* Adjust section width and input sizes */
+    .weather-section, .chatbot {
+        width: 100%;
+    }
+
+    input {
+        width: 80%;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 12px 24px;
+        font-size: 18px;
+    }
+
+    /* Smaller fonts for weather info */
+    #weather-info {
+        font-size: 18px;
+    }
+
+    /* Chatbox height for mobile */
+    #chatbox {
+        height: 250px;
+    }
+
+    /* Adjust chat input */
+    .chat-input input {
+        width: 60%;
+    }
+
+    .chat-input button {
+        padding: 12px;
+        font-size: 22px;
+    }
+}
